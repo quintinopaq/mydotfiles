@@ -8,7 +8,8 @@ export EDITOR=micro
 # load a random theme each time Oh My Zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="robbyrussell"
+# Starship handles the prompt, so no OMZ theme is needed
+ZSH_THEME=""
 export SUDO="sudo-rs"
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -117,6 +118,21 @@ alias s="sudo-rs"
 alias sail='vendor/bin/sail'
 alias dorme='systemctl suspend'
 
+# Modern CLI replacements
+alias ls="eza --icons --group-directories-first"
+alias ll="eza -lah --icons --git --group-directories-first"
+alias la="eza -a --icons --group-directories-first"
+alias lt="eza --tree --level=2 --icons"
+alias cat="bat --paging=never"
+
+# History configuration
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_IGNORE_SPACE
+setopt HIST_REDUCE_BLANKS
+
 # Added by Antigravity CLI installer
 export PATH="$HOME/.local/bin:$PATH"
 
@@ -128,7 +144,6 @@ export PATH="$HOME/.local/share/SLSsteam/path:$PATH"
 #  ENHANCED AUTOCOMPLETION & SUGGESTIONS
 # ==============================================================================
 # Arrow-key navigable menu completion
-autoload -Uz compinit
 zstyle ":completion:*" menu select
 zstyle ":completion:*" matcher-list "m:{a-zA-Z}={A-Za-z}" "r:|[._-]=* r:|=*" "l:|=* r:|=*"
 zstyle ":completion:*" list-colors "${(s.:.)LS_COLORS}"
@@ -141,6 +156,13 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#585b70"
 bindkey "^ " autosuggest-accept        # Ctrl + Space to accept suggestion
 bindkey "^[[C" forward-char           # Right arrow accepts suggestion
 
-# Zoxide (smarter cd)
+# FZF (fuzzy history Ctrl+R, files Ctrl+T, dirs Alt+C)
+export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border --color=bg+:#1e2030,fg+:#c8d3f5,hl:#00f5d4,hl+:#00f5d4,pointer:#bb9af7,prompt:#4fd6be,info:#828bb8"
+source <(fzf --zsh)
+
+# Zoxide (smarter cd — add `--cmd cd` if you want it to replace cd)
 eval "$(zoxide init zsh)"
 eval "$(starship init zsh)"
+
+export PATH=$PATH:/home/paqarch/.spicetify
+export FREEPLANE_JAVA_HOME=/usr/lib/jvm/java-21-openjdk

@@ -4,17 +4,11 @@ format = """
 [ 󰣇 ](bg:#1e2030 fg:#00f5d4)\
 [](bg:#2e3440 fg:#1e2030)\
 $directory\
-[](bg:#3b4252 fg:#2e3440)\
-$git_branch\
-$git_status\
-[](bg:#4c566a fg:#3b4252)\
-$nodejs\
-$rust\
-$golang\
-$python\
-$php\
-[](fg:#4c566a)\
+([](bg:#3b4252 fg:prev_bg)$git_branch$git_status)\
+([](bg:#4c566a fg:prev_bg)$nodejs$rust$golang$python$php$docker_context)\
+[](fg:prev_bg)\
 $fill\
+$jobs\
 $cmd_duration\
 $time\
 $line_break\
@@ -73,6 +67,16 @@ format = "[ $symbol($version) ]($style)"
 symbol = " "
 style = "bg:#4c566a fg:#cba6f7"
 format = "[ $symbol($version) ]($style)"
+
+[docker_context]
+symbol = " "
+style = "bg:#4c566a fg:#7dcfff"
+format = "[ $symbol$context ]($style)"
+
+[jobs]
+symbol = "✦"
+style = "bold #bb9af7"
+format = "[ $symbol $number ]($style)"
 
 [fill]
 symbol = " "

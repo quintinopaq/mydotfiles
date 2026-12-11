@@ -31,7 +31,6 @@ local menu        = "rofi -show drun -show-icons -theme ~/.config/rofi/launchers
 hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd --all")
     hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-    hl.exec_cmd("hypridle")
     hl.exec_cmd("waypaper --restore")
     hl.exec_cmd("copyq --start-server")
     hl.exec_cmd("env QT_STYLE_OVERRIDE='' QT_QPA_PLATFORMTHEME='' /usr/lib/mate-polkit/polkit-mate-authentication-agent-1")
