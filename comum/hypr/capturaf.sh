@@ -13,7 +13,7 @@ TEMP_SCREEN="/tmp/screen_frozen.png"
 grim "$TEMP_SCREEN"
 
 # 3. Pega as coordenadas com o slurp (agora você verá tudo totalmente parado!)
-GEOM=$(slurp -f "%wx%h+%x+%y")
+GEOM=$(slurp)
 
 # 4. Descongela a tela imediatamente após você soltar o clique
 kill $PICKER_PID
@@ -25,7 +25,7 @@ if [ -z "$GEOM" ]; then
 fi
 
 # 5. Usa o magick para recortar a imagem estática e joga pro satty
-magick "$TEMP_SCREEN" -crop "$GEOM" PNG:- | satty --filename - --fullscreen --early-exit
+grim -g "$GEOM" - | satty --filename - --fullscreen --early-exit
 
 # 6. Limpa o temporário
 rm "$TEMP_SCREEN"

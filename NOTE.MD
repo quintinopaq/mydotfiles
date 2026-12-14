@@ -81,7 +81,21 @@ Registro dos problemas diagnosticados e corrigidos no ambiente **Arch Linux** (`
 
 ---
 
-## 4. Observações sobre Hyprland em Lua (`0.57.2`)
+## 4. NumLock "ligado", mas teclado numérico inativo após suspensão
+
+- **Sintoma:** Ao retornar da suspensão na tela de bloqueio do Caelestia, o LED do NumLock no teclado (`Logitech G413`) está aceso e o sistema reporta `numLock: yes`, mas as teclas do teclado numérico não digitam números até desligar e ligar o NumLock manualmente.
+- **Causa:** Na suspensão/retorno com NVIDIA ocorre um *VT switch*, fazendo o `libseat` desabilitar e reabilitar a *seat* (`Disabling seat` → `Enabling seat`). O `libinput` remove e recria o teclado do zero no Hyprland; com `numlock_by_default = true`, o Hyprland já inicializa o dispositivo com `numLock: yes` e acende o LED, mas **não reenvia o evento `wl_keyboard.modifiers`** para o cliente Wayland que já estava focado (a tela de bloqueio `ext-session-lock-v1`). Alternar `input.numlock_by_default` via `hyprctl eval` também não força a ressincronização em teclados já conectados.
+- **Solução aplicada:**
+  - Hooks em `/usr/lib/systemd/system-sleep/` usando subshell em *background* (`( sleep ... ) &`) são encerrados pelo cgroup assim que `systemd-suspend.service` (`Type=oneshot`) finaliza, antes mesmo do `nvidia-resume.service` concluir o *VT switch*.
+  - Por isso, foi criado um serviço `systemd` dedicado que roda **após** `suspend.target` e `nvidia-resume.service`:
+    - Script: `/usr/local/bin/hypr-resume-numlock.sh` (aguarda 2s e usa `python3` + `evdev.UInput` para simular `KEY_NUMLOCK` via `/dev/uinput`, funcionando mesmo com a tela bloqueada: se o LED já está aceso, faz `off -> on`; se apagado, faz `on`, com checagem final).
+    - Unit: `/etc/systemd/system/hypr-resume-numlock.service` (`WantedBy=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target`, `After=... nvidia-resume.service`).
+  - **Requisito:** pacote `python-evdev` instalado e `/dev/uinput` disponível.
+  - **Como verificar após um suspend:** `journalctl -b -u hypr-resume-numlock.service`
+
+---
+
+## 5. Observações sobre Hyprland em Lua (`0.57.2`)
 
 - **`hyprctl keyword` não funciona no modo Lua:** retorna `unknown request`. Para testar opções dinâmicas em tempo de execução, use `hyprctl eval`:
   ```bash

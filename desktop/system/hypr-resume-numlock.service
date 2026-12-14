@@ -1,0 +1,10 @@
+[Unit]
+Description=Resync NumLock after resume (Hyprland + NVIDIA)
+After=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target nvidia-resume.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/hypr-resume-numlock.sh
+
+[Install]
+WantedBy=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target

@@ -52,6 +52,19 @@ link_target "$DOTFILES_DIR/comum/starship/starship.toml" "$HOME/.config/starship
 # Shell Zsh
 link_target "$DOTFILES_DIR/comum/zsh/.zshrc" "$HOME/.zshrc"
 
+# Oh My Zsh custom (funções pacman/paru: pi, pia, pmirrors, phelp, etc.)
+if [ -d "$DOTFILES_DIR/comum/zsh/custom" ]; then
+    for f in "$DOTFILES_DIR/comum/zsh/custom/"*.zsh; do
+        [ -f "$f" ] && link_target "$f" "$HOME/.oh-my-zsh/custom/$(basename "$f")"
+    done
+fi
+
+# Scripts locais (~/.local/bin)
+link_target "$DOTFILES_DIR/comum/scripts/paradocker" "$HOME/.local/bin/paradocker"
+
+# Script de captura congelada do Hyprland
+link_target "$DOTFILES_DIR/comum/hypr/capturaf.sh" "$HOME/.config/hypr/capturaf.sh"
+
 # Hyprlock (Bloqueio de tela)
 if [ -f "$DOTFILES_DIR/comum/hypr/hyprlock.conf" ]; then
     link_target "$DOTFILES_DIR/comum/hypr/hyprlock.conf" "$HOME/.config/hypr/hyprlock.conf"
